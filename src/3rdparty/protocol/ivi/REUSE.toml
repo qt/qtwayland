@@ -4,5 +4,5 @@ version = 1
 path = ["ivi-controller.xml",
         "ivi-application.xml"]
 precedence = "closest"
-SPDX-FileCopyrightText = "Copyright (C) 2013 DENSO CORPORATION\nCopyright (c) 2013 BMW Car IT GmbH"
+SPDX-FileCopyrightText = "Copyright (C) 2013 DENSO CORPORATION Copyright (c) 2013 BMW Car IT GmbH"
 SPDX-License-Identifier = "MIT"

@@ -182,7 +182,7 @@ void QWaylandAdwaitaDecoration::paintTop(QPainter *p)
     if (!windowTitleText.isEmpty()) {
         if (m_windowTitle.text() != windowTitleText) {
             m_windowTitle.setText(windowTitleText);
-            m_windowTitle.prepare();
+            m_windowTitle.prepare(QTransform(), *m_font);
         }
 
         QRect titleBar = top;
@@ -383,6 +383,8 @@ void QWaylandAdwaitaDecoration::loadConfiguration()
                         settings.value("org.gnome.desktop.wm.preferences"_L1).value("titlebar-font"_L1).toString();
                     if (titlebarFont.contains("bold"_L1, Qt::CaseInsensitive)) {
                         m_font->setBold(true);
+                        // The title may already have been laid out with the previous font
+                        m_windowTitle.prepare(QTransform(), *m_font);
                     }
                 }
             }

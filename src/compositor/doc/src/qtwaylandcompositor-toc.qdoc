@@ -10,6 +10,13 @@
 
     \list
     \li \l {Shell Extensions - Qt Wayland Compositor}{Shell Extensions}
+        \list
+        \li \l {Qt Wayland XdgShell Extension}{XdgShell}
+        \li \l {Qt Wayland IviApplication Extension}{IviApplication}
+        \li \l {Qt Wayland Qt Shell Extension}{QtShell}
+        \li \l {Qt Wayland WlShell extension}{WlShell}
+        \endlist
+    \li \l {Qt Wayland Presentation Time Extension}{Presentation Time Extension}
     \li \l {Porting to Qt 6 - Qt Wayland Compositor}{Upgrading from Qt 5}
     \endlist
 

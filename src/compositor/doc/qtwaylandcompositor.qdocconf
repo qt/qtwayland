@@ -14,16 +14,16 @@ qhp.QtWaylandCompositor.virtualFolder                       = qtwaylandcomposito
 qhp.QtWaylandCompositor.indexTitle                          = Qt Wayland Compositor
 qhp.QtWaylandCompositor.indexRoot                           =
 
-qhp.QtWaylandCompositor.subprojects = manual examples qmltypes classes
+qhp.QtWaylandCompositor.subprojects = manual examples cmake qmltypes classes
 
 qhp.QtWaylandCompositor.subprojects.qmltypes.title          = QML Types
 qhp.QtWaylandCompositor.subprojects.qmltypes.indexTitle     = Qt Wayland Compositor QML Types
-qhp.QtWaylandCompositor.subprojects.qmltypes.selectors      = qmlclass
+qhp.QtWaylandCompositor.subprojects.qmltypes.selectors      = qmltype
 qhp.QtWaylandCompositor.subprojects.qmltypes.sortPages      = true
 
 qhp.QtWaylandCompositor.subprojects.classes.title           = C++ Classes
 qhp.QtWaylandCompositor.subprojects.classes.indexTitle      = Qt Wayland Compositor C++ Classes
-qhp.QtWaylandCompositor.subprojects.classes.selectors       = class fake:headerfile
+qhp.QtWaylandCompositor.subprojects.classes.selectors       = class headerfile
 qhp.QtWaylandCompositor.subprojects.classes.sortPages       = true
 
 qhp.QtWaylandCompositor.subprojects.examples.title          = Examples
@@ -34,6 +34,10 @@ qhp.QtWaylandCompositor.subprojects.examples.sortPages      = true
 qhp.QtWaylandCompositor.subprojects.manual.title = Qt Wayland Compositor
 qhp.QtWaylandCompositor.subprojects.manual.indexTitle = Qt Wayland Compositor module topics
 qhp.QtWaylandCompositor.subprojects.manual.type = manual
+
+qhp.QtWaylandCompositor.subprojects.cmake.title             = CMake Commands
+qhp.QtWaylandCompositor.subprojects.cmake.selectors         = group:cmake-commands-qtwaylandcompositor
+qhp.QtWaylandCompositor.subprojects.cmake.sortPages         = true
 
 depends += qtcore \
            qtqml \

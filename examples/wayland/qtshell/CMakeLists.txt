@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.14)
 project(qtshell LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -13,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/wayland/qtshell")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml)
+
+qt_standard_project_setup()
 
 qt_add_executable(qtshell
     main.cpp
@@ -23,10 +23,10 @@ set_target_properties(qtshell PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(qtshell PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Qml
+target_link_libraries(qtshell PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
 )
 
 # Resources:
@@ -37,7 +37,7 @@ set(qtshell_resource_files
     "qml/main.qml"
 )
 
-qt6_add_resources(qtshell "qtshell"
+qt_add_resources(qtshell "qtshell"
     PREFIX
         "/"
     FILES

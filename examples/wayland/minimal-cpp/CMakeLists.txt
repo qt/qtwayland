@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(minimal-cpp LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -13,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/wayland/minimal-cpp")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui WaylandCompositor)
+
+qt_standard_project_setup()
 
 qt_add_executable(minimal-cpp
     compositor.cpp compositor.h
@@ -29,12 +29,12 @@ target_include_directories(minimal-cpp PUBLIC
     ../../include
 )
 
-target_link_libraries(minimal-cpp PUBLIC
+target_link_libraries(minimal-cpp PRIVATE
     # Remove: L
     #../../lib
-    Qt::Core
-    Qt::Gui
-    Qt::WaylandCompositor
+    Qt6::Core
+    Qt6::Gui
+    Qt6::WaylandCompositor
 )
 
 install(TARGETS minimal-cpp

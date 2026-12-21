@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.14)
 project(custom-shell-compositor)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -14,13 +12,15 @@ set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/wayland/custom-shell/compositor")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml WaylandCompositor)
 
+qt_standard_project_setup()
+
 qt_add_executable(custom-shell-compositor
     exampleshell.cpp exampleshell.h
     exampleshellintegration.cpp exampleshellintegration.h
     main.cpp
 )
 
-qt6_generate_wayland_protocol_server_sources(custom-shell-compositor
+qt_generate_wayland_protocol_server_sources(custom-shell-compositor
     FILES
         ${CMAKE_CURRENT_SOURCE_DIR}/../protocol/example-shell.xml
 )
@@ -30,11 +30,11 @@ set_target_properties(custom-shell-compositor PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(custom-shell-compositor PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Qml
-    Qt::WaylandCompositor
+target_link_libraries(custom-shell-compositor PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::WaylandCompositor
 )
 
 # Resources:
@@ -43,7 +43,7 @@ set(compositor_resource_files
     "qml/main.qml"
 )
 
-qt6_add_resources(custom-shell-compositor "compositor"
+qt_add_resources(custom-shell-compositor "compositor"
     PREFIX
         "/"
     FILES

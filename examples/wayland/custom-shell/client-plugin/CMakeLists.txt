@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.14)
 project(exampleshellplugin LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -14,6 +12,8 @@ set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/wayland/custom-shell/plugins")
 
 find_package(Qt6 REQUIRED COMPONENTS Core GuiPrivate WaylandClientPrivate)
 
+qt_standard_project_setup()
+
 qt_add_plugin(exampleshellplugin)
 target_sources(exampleshellplugin PRIVATE
     main.cpp
@@ -21,7 +21,7 @@ target_sources(exampleshellplugin PRIVATE
     examplesurface.cpp examplesurface.h
 )
 
-qt6_generate_wayland_protocol_client_sources(exampleshellplugin
+qt_generate_wayland_protocol_client_sources(exampleshellplugin
     PRIVATE_CODE
     FILES
         ${CMAKE_CURRENT_SOURCE_DIR}/../protocol/example-shell.xml
@@ -34,11 +34,11 @@ set_target_properties(exampleshellplugin PROPERTIES
 )
 
 target_link_libraries(exampleshellplugin PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::GuiPrivate
-    Qt::WaylandClient
-    Qt::WaylandClientPrivate
+    Qt6::Core
+    Qt6::Gui
+    Qt6::GuiPrivate
+    Qt6::WaylandClient
+    Qt6::WaylandClientPrivate
     Wayland::Client
 )
 

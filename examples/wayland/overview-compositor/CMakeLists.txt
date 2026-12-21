@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(overview-compositor LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -13,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/wayland/overview-compositor")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml)
+
+qt_standard_project_setup()
 
 qt_add_executable(overview-compositor
     main.cpp
@@ -23,10 +23,10 @@ set_target_properties(overview-compositor PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(overview-compositor PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Qml
+target_link_libraries(overview-compositor PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
 )
 
 # Resources:
@@ -34,7 +34,7 @@ set(overview-compositor_resource_files
     "main.qml"
 )
 
-qt6_add_resources(overview-compositor "overview-compositor"
+qt_add_resources(overview-compositor "overview-compositor"
     PREFIX
         "/"
     FILES

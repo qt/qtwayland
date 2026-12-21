@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(spanning-screens LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -13,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/wayland/spanning-screens")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml)
+
+qt_standard_project_setup()
 
 qt_add_executable(spanning-screens
     main.cpp
@@ -23,10 +23,10 @@ set_target_properties(spanning-screens PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(spanning-screens PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Qml
+target_link_libraries(spanning-screens PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
 )
 
 # Resources:
@@ -34,7 +34,7 @@ set(spanning-screens_resource_files
     "main.qml"
 )
 
-qt6_add_resources(spanning-screens "spanning-screens"
+qt_add_resources(spanning-screens "spanning-screens"
     PREFIX
         "/"
     FILES
